@@ -1,4 +1,4 @@
-name: Build Kivy APK
+name: Buat APK Kivy
 
 on:
   workflow_dispatch:
@@ -8,15 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Build with Buildozer
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
           buildozer_version: stable
           command: buildozer android debug
-          
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AppPertamaku-APK
+          name: AplikasiPertamaku-APK
           path: bin/*.apk
